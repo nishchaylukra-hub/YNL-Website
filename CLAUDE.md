@@ -14,7 +14,7 @@ design spec's inline-style-heavy markup closely.
 - `npm run build` — production build; also runs the TypeScript check
 - `npm run start` — serve the production build
 - `npm run lint` — ESLint (flat config in `eslint.config.mjs`)
-- No test suite is configured yet.
+- `npm test` — vitest suite (Sitedesk client and blog helpers).
 
 Node/npm are managed via `nvm` on this machine — `nvm.sh` must be sourced (`export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"`)
 before `node`/`npm` resolve in a fresh non-interactive shell, since `~/.zshrc`'s nvm init only runs for interactive shells.
@@ -30,6 +30,10 @@ and `Footer`:
   `AboutCta` from `src/components/about/`.
 - `/about-legal` (`src/app/about-legal/page.tsx`) — `LegalCell`, `AboutCta`.
 - `/services` (`src/app/services/page.tsx`) — `Services`, `ContactBand`.
+- `/blog` and `/blog/[slug]` (`src/app/blog/`) — "Insights" notes, written in Sitedesk and read from it on every
+  request (`src/lib/sitedesk.ts`, server-side only), framed by `components/blog/BlogShell.tsx`. Needs
+  `SITEDESK_URL` and `SITEDESK_READ_TOKEN` in Vercel; without them the page says the notes can't be loaded.
+  Published notes are added to `sitemap.xml` and `/sitemap` automatically. `npm test` runs the vitest suite.
 - `/contact` (`src/app/contact/page.tsx`) — `Contact`, the only `"use client"` section: details, office map
   and the Forminit enquiry form (form id in `Contact.tsx`; the SDK script loads in `layout.tsx`).
 - `/thank-you` — Forminit's post-submit redirect target (`noindex`, disallowed in robots.txt).
@@ -48,7 +52,8 @@ its own `alternates.canonical`.
 - Inline styles can't carry media queries, so `globals.css` has a few responsive layout primitives:
   `.wrap` (side gutters), `.split` (two-column grid; `--cols`, `--gap`, `--gap-sm`), `.ledger-row`,
   `.ruled-cols` (hairline-divided columns; `--n`, `--rule`), `.offset-down`, `.hide-sm`. All collapse at
-  900px. Set their CSS variables from inline style as `["--cols" as string]: "…"`.
+  900px, except `.hide-sm`/`.show-sm` (the header's desktop links vs menu button), which switch at 1100px
+  because five links plus the button don't fit on one line below ~1040px. Set their CSS variables from inline style as `["--cols" as string]: "…"`.
 
 ### Hero (`src/components/sections/Hero.tsx`)
 Static two-column hero: headline, CTAs and a fact row beside a "Sheet 01" map figure — the Faridabad map PNG

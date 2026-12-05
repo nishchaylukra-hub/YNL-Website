@@ -6,7 +6,7 @@ import { BONE, GOLD, INK, SERIF, buttonBase } from "../tokens";
 
 type NavLink = { href: string; label: string; active: boolean };
 
-// Phone-width menu for the Header; the desktop link row is hidden below 900px.
+// Phone-width menu for the Header; the desktop link row is hidden below 1100px.
 export function MobileNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
 

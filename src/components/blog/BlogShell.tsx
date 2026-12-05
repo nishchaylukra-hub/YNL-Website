@@ -6,7 +6,7 @@ import { BONE, GOLD, INK, SERIF, eyebrow, sectionPad } from "@/components/tokens
 export function BlogShell({ eyebrowText, title, children }: { eyebrowText: string; title: string; children: React.ReactNode }) {
   return (
     <div style={{ background: INK, color: BONE, minHeight: "100vh" }}>
-      <Header />
+      <Header current="blog" />
       <main className="wrap" style={{ paddingBlock: sectionPad }}>
         <div style={{ maxWidth: 760 }}>
           <p style={eyebrow(GOLD)}>{eyebrowText}</p>
