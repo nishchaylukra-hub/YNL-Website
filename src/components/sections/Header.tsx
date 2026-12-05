@@ -4,12 +4,13 @@ import type { CSSProperties } from "react";
 import { BONE, GOLD, INK, buttonBase } from "../tokens";
 import { MobileNav } from "./MobileNav";
 
-type Page = "home" | "services" | "about" | "legal" | "contact";
+type Page = "home" | "services" | "about" | "legal" | "blog" | "contact";
 
 const links: { href: string; label: string; page?: Page }[] = [
   { href: "/services", label: "Services", page: "services" },
   { href: "/about", label: "About", page: "about" },
   { href: "/about-legal", label: "Legal Cell", page: "legal" },
+  { href: "/blog", label: "Blog", page: "blog" },
   { href: "/contact", label: "Contact", page: "contact" },
 ];
 
@@ -65,7 +66,7 @@ export function Header({ current = "home" }: { current?: Page }) {
         <Link
           href="/contact"
           className="btn-gold hide-sm"
-          style={{ ...buttonBase, marginLeft: 16, padding: "15px 26px", background: GOLD, color: INK, border: `1px solid ${GOLD}` }}
+          style={{ ...buttonBase, marginLeft: 16, padding: "15px 26px", whiteSpace: "nowrap", background: GOLD, color: INK, border: `1px solid ${GOLD}` }}
         >
           Book a viewing
         </Link>
@@ -80,4 +81,5 @@ const navLinkStyle: CSSProperties = {
   letterSpacing: ".2em",
   textTransform: "uppercase",
   padding: "14px 18px",
+  whiteSpace: "nowrap",
 };

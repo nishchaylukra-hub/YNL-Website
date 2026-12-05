@@ -30,6 +30,7 @@ and `Footer`:
   `AboutCta` from `src/components/about/`.
 - `/about-legal` (`src/app/about-legal/page.tsx`) — `LegalCell`, `AboutCta`.
 - `/services` (`src/app/services/page.tsx`) — `Services`, `ContactBand`.
+- `/blog` (`src/app/blog/page.tsx`) — `Blog` (hero + "coming soon" panel, no posts yet), `ContactBand`.
 - `/contact` (`src/app/contact/page.tsx`) — `Contact`, the only `"use client"` section: details, office map
   and the Forminit enquiry form (form id in `Contact.tsx`; the SDK script loads in `layout.tsx`).
 - `/thank-you` — Forminit's post-submit redirect target (`noindex`, disallowed in robots.txt).
@@ -48,7 +49,8 @@ its own `alternates.canonical`.
 - Inline styles can't carry media queries, so `globals.css` has a few responsive layout primitives:
   `.wrap` (side gutters), `.split` (two-column grid; `--cols`, `--gap`, `--gap-sm`), `.ledger-row`,
   `.ruled-cols` (hairline-divided columns; `--n`, `--rule`), `.offset-down`, `.hide-sm`. All collapse at
-  900px. Set their CSS variables from inline style as `["--cols" as string]: "…"`.
+  900px, except `.hide-sm`/`.show-sm` (the header's desktop links vs menu button), which switch at 1100px
+  because five links plus the button don't fit on one line below ~1040px. Set their CSS variables from inline style as `["--cols" as string]: "…"`.
 
 ### Hero (`src/components/sections/Hero.tsx`)
 Static two-column hero: headline, CTAs and a fact row beside a "Sheet 01" map figure — the Faridabad map PNG

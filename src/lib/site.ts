@@ -45,6 +45,14 @@ export const pages: SitePage[] = [
     priority: 0.8,
   },
   {
+    path: "/blog",
+    title: "Blog",
+    summary: "Plain-language articles on buying, selling and investing in land and property in Faridabad.",
+    lastModified: "2026-12-05",
+    changeFrequency: "weekly",
+    priority: 0.7,
+  },
+  {
     path: "/contact",
     title: "Contact",
     summary: "Book a viewing or request the portfolio. Offices in Sector 12 and NIT, Faridabad.",
